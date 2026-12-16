@@ -1,0 +1,277 @@
+// CM / Waitlist header + shell (baseline tool strip + framework nav-link active).
+
+$header-menu-link-color: #fff !default;
+$header-menu-link-hover-color: #fff !default;
+$header-edge-blue: #005db9;
+$cm-general-border-color: rgba(0, 0, 0, 0.125);
+$cm-header-height: 65px;
+
+.yardi-header.navbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  min-height: $cm-header-height;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1002;
+  width: 100%;
+  background-color: $header-edge-blue;
+  background-image: linear-gradient(to right, $header-edge-blue, $header-bg-center 65%, $header-edge-blue);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+  .navbar-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: min(50vw, 34rem);
+    margin-right: 0;
+    padding: 0 1.25rem 0 15px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    img {
+      flex: 0 0 auto;
+      max-height: 36px;
+      width: auto;
+    }
+  }
+
+  .cm-app-title {
+    font-family: 'Segoe UI Light', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 300;
+    font-size: 1.55rem;
+    line-height: 1.35;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: none;
+    display: block;
+    padding: 0.12rem 0 0.2rem;
+  }
+
+  .navbar-nav.menus {
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: stretch;
+    margin: 0 0 0 1.75rem;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .navbar-nav.button-icons {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
+    padding-right: 12px;
+    gap: 0.15rem;
+  }
+
+  .cm-header-help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff !important;
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.45) !important;
+    }
+  }
+
+  .cm-header-help-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+    display: block;
+  }
+
+  .cm-header-user {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .nav-item > .btn-icon {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    min-height: $cm-header-height;
+
+    &:hover {
+      border-bottom-color: #fff;
+      box-shadow: 0 0.08rem 0 rgb(0 0 0 / 20%);
+    }
+  }
+
+  .nav-item > .nav-link {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: #fff !important;
+    padding: 0 1.2rem;
+    min-height: $cm-header-height;
+    border-bottom: 3px solid transparent;
+    font-size: 1rem;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    &:hover:not(.active) {
+      color: #fff !important;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+
+  // CM app bar: light tint on active tab, bold label, white bottom rule.
+    &.active {
+      background: rgba(0, 0, 0, 0.09);
+      color: #fff !important;
+      font-weight: 600;
+      border-bottom-color: #fff;
+      box-shadow: inset 0 -0.05rem 0.12rem rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .yardi-header.navbar .cm-app-title {
+    font-size: 1.15rem;
+  }
+
+  .yardi-header.navbar .navbar-nav.menus .nav-link {
+    padding: 0 0.65rem;
+    font-size: 0.9rem;
+  }
+}
+
+.skip-to-main {
+  position: absolute;
+  left: -9999px;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: var(--bs-card-bg, #fff);
+
+  &:focus {
+    left: 0;
+    top: 0;
+  }
+}
+
+.page-header {
+  padding: 0.625rem 1rem;
+  margin-bottom: 2px;
+  background-color: var(--bs-card-bg, #fff);
+  border-bottom: 1px solid $cm-general-border-color;
+  box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 8%);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.page-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.yardi-app .cm-breadcrumb-bar {
+  flex-shrink: 0;
+  margin: 0;
+  background-color: var(--bs-card-bg, #fff);
+  border-bottom: 1px solid $cm-general-border-color;
+
+  .breadcrumb {
+    margin-bottom: 0;
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+    font-size: 0.875rem;
+  }
+
+  .breadcrumb-item {
+    a,
+    button.cm-crumb-btn {
+      color: $primary;
+      text-decoration: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &.active {
+      color: $body-color;
+    }
+  }
+}
+
+.cm-page-fluid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 0.75rem;
+  overflow: hidden;
+}

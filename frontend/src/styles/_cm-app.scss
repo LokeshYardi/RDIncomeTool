@@ -21,13 +21,7 @@ app-root {
   height: 100%;
 }
 
-// --- Header (.bg-header = gradient-x-three-colors($header-bg, $header-bg-center #00bcfe, 65%, $header-bg))
-// Same rules as the ETL Generation and Validation Tool header (shell.component.scss).
-.bg-header {
-  background-color: $header-bg;
-  background-image: linear-gradient(to right, $header-bg, $header-bg-center 65%, $header-bg);
-  color: #fff;
-}
+// Header / breadcrumb / page-body: Waitlist parity in _cm-waitlist-parity.scss
 
 .yardi-app {
   display: flex;
@@ -37,205 +31,8 @@ app-root {
   background: #fff;
 }
 
-.cm-top-nav {
-  flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  position: sticky;
-  top: 0;
-  z-index: $cm-z-sticky-header;
-}
-
-.cm-top-nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 1.5rem;
-  min-height: $cm-layout-sticky-top; // 65px
-}
-
-// The brand side gives way first (it shrinks and clips its text); the tools on the right keep their size.
-.cm-brand-block {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-}
-
-// Only the "V" mark of the Yardi Voyager logo; the wordmark is replaced by the title.
-.cm-v-mark {
-  display: block;
-  height: 34px;
-  width: auto;
-  flex: 0 0 auto;
-}
-
-// The title carries the look of the Yardi Voyager wordmark: large, light, clean sans-serif.
-.cm-brand {
-  font-family: 'Segoe UI Light', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 300;
-  font-size: 1.65rem;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-
-.cm-top-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex: 0 0 auto;
-}
-
-.cm-version {
-  font-size: $cm-fs-text-sm;
-  font-weight: $cm-fw-bold;
+.bg-header {
   color: #fff;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-// btn btn-link btn-lg text-white (CM header icon buttons)
-.cm-icon-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: $cm-radius-circle;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  &:focus-visible {
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.6);
-  }
-}
-
-// Help button: solid white "?" disc, like the ETL tool header
-.cm-icon-btn .cm-help-icon {
-  font-size: 1.45rem;
-  line-height: 1;
-}
-
-.cm-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: $cm-radius-circle;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  font-size: $cm-fs-text-sm;
-  font-weight: $cm-fw-bold;
-}
-
-// Breadcrumb strip under the header: small text, links in the brand blue, the open page in dark text
-.cm-crumbs {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.45rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid $cm-border-card;
-  font-size: $cm-fs-text-sm;
-  line-height: 1.3;
-}
-
-.cm-crumb-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: $primary;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem $cm-dark-tint-primary-20;
-    border-radius: 2px;
-  }
-}
-
-.cm-crumb-sep {
-  color: $secondary;
-}
-
-.cm-crumb-current {
-  color: $body-color;
-}
-
-// Laptop widths: the header drops its least useful items step by step so nothing overlaps.
-@media (max-width: 1280px) {
-  .cm-version {
-    display: none;
-  }
-
-  .cm-top-nav-inner {
-    padding: 0 1rem;
-  }
-}
-
-@media (max-width: 1000px) {
-  .cm-brand {
-    font-size: 1.25rem;
-  }
-}
-
-// --- Tabs (ngbNav .nav-tabs)
-.tab-nav {
-  flex-shrink: 0;
-  padding: 0.5rem 1.25rem 0;
-  background: #fff;
-  border-bottom: 1px solid $cm-border-card;
-
-  .nav-tabs {
-    border-bottom: 0;
-  }
-
-  .nav-link {
-    font-weight: $cm-fw-semibold;
-    color: $primary;
-    margin-bottom: 0;
-
-    &:hover:not(.active) {
-      border-color: $cm-border-e9ecef $cm-border-e9ecef transparent;
-    }
-
-    &.active {
-      color: $cm-text-87;
-      font-weight: $cm-fw-bold;
-      border-color: $cm-border-card $cm-border-card #fff;
-      border-top: 2px solid $primary;
-    }
-  }
-}
-
-// --- Workspace
-.app-workspace {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-  overflow: hidden;
 }
 
 .workflow-sidebar {
@@ -405,14 +202,14 @@ app-root {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 0.75rem 1.25rem;
-  overflow-x: hidden;
-  overflow-y: auto;
+  padding: 0;
+  overflow: hidden;
 }
 
 .page-work {
-  flex: 1 0 auto;
+  flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -638,8 +435,8 @@ button:disabled {
 
 // --- Section card
 .section-card {
-  flex: 1 1 0;
-  min-height: 500px;
+  flex: 1 1 auto;
+  min-height: 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1314,10 +1111,19 @@ table.yardi-table.rent-data-table {
   }
 }
 
-// No padding on the scroll container: rows would show through the gap above the sticky header.
+// Fill the section card; scroll when data exists, centered empty state when not.
 .table-panel.rent-table-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   overflow: auto;
+
+  .empty-state {
+    flex: 1;
+    min-height: 12rem;
+  }
 }
 
 table.yardi-table.rent-data-table thead th {

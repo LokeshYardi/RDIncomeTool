@@ -17,9 +17,8 @@ $info:      #00bdff;
 $secondary: #707070;     // from the CM source comment on .icon-gray
 $body-color: #212121;
 
-// Header gradient base blue. $header-bg is framework-provided in CM (not in the CM files);
-// #005db9 is the header blue the ETL Generation and Validation Tool uses for it.
-$header-bg: #005db9;
+// Waitlist / CM framework light-variables: header gradient uses $primary at both ends.
+$header-bg: $primary;
 
 // Typography (variables.scss). Font family is framework-provided in CM -> Bootstrap stack kept.
 $font-size-base:   0.88rem;

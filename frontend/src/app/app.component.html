@@ -1,45 +1,77 @@
 <div class="yardi-app">
-  <header class="cm-top-nav bg-header">
-    <div class="cm-top-nav-inner">
-      <div class="cm-brand-block">
-        <img class="cm-v-mark" src="assets/yardi-v-mark.svg" width="40" height="36" alt="Yardi Voyager" />
-        <span class="cm-brand">{{ title }}</span>
+  <a href="#maincontent" class="skip-to-main">Skip to main content</a>
+
+  <header>
+    <nav id="header" class="yardi-header navbar navbar-dark bg-header" aria-label="Main navigation">
+      <div class="navbar-brand">
+        <a href="#" tabindex="0" [attr.aria-label]="title" (click)="$event.preventDefault()">
+          <img src="assets/yardi-v-mark.svg" width="40" height="36" alt="" />
+          <span class="cm-app-title">{{ title }}</span>
+        </a>
       </div>
-      <div class="cm-top-tools">
-        <span class="cm-version">VERSION | 09-Dec-2026</span>
-        <button type="button" class="cm-icon-btn hero-help" (click)="openHelp()" title="Help" aria-label="Help">
-          <i class="fa-solid fa-circle-question cm-help-icon" aria-hidden="true"></i>
-        </button>
-        <span class="cm-avatar" title="User">AB</span>
-      </div>
-    </div>
+
+      <ul class="nav navbar-nav menus">
+        <li class="nav-item">
+          <button
+            type="button"
+            tabindex="0"
+            class="nav-link"
+            role="button"
+            [class.active]="tabIndex === 0"
+            [attr.aria-label]="tabBuilding"
+            (click)="setTab(0)"
+          >
+            <span>{{ tabBuilding }}</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            tabindex="0"
+            class="nav-link"
+            role="button"
+            [class.active]="tabIndex === 1"
+            [attr.aria-label]="tabIncome"
+            (click)="setTab(1)"
+          >
+            <span>{{ tabIncome }}</span>
+          </button>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav button-icons">
+        <li class="nav-item">
+          <button type="button" class="cm-header-help-btn" aria-label="Help" title="Help" (click)="openHelp()">
+            <i class="fa-solid fa-circle-question cm-header-help-icon" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li class="nav-item">
+          <span class="cm-header-user" title="User">AB</span>
+        </li>
+      </ul>
+    </nav>
   </header>
 
-  <nav class="cm-crumbs" aria-label="Breadcrumb">
-    <button type="button" class="cm-crumb-link" (click)="setTab(0)">Home</button>
-    <span class="cm-crumb-sep" aria-hidden="true">/</span>
-    <button type="button" class="cm-crumb-link" (click)="setTab(0)">RD Income Limit</button>
-    <span class="cm-crumb-sep" aria-hidden="true">/</span>
-    <span class="cm-crumb-current" aria-current="page">{{ tabIndex === 0 ? tabBuilding : tabIncome }}</span>
-  </nav>
+  <main id="maincontent" class="page-body app-main" tabindex="-1">
+    <div class="cm-breadcrumb-bar">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb text-sm align-items-center">
+          <li class="breadcrumb-item">
+            <button type="button" class="cm-crumb-btn" (click)="setTab(0)">Home</button>
+          </li>
+          <li class="breadcrumb-item">
+            <button type="button" class="cm-crumb-btn" (click)="setTab(0)">RD Income Limit</button>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            {{ tabIndex === 0 ? tabBuilding : tabIncome }}
+          </li>
+        </ol>
+      </nav>
+    </div>
 
-  <nav class="tab-nav" aria-label="Pages">
-    <ul class="nav nav-tabs">
-      <li class="nav-item">
-        <button type="button" class="nav-link tab-link" [class.active]="tabIndex === 0" (click)="setTab(0)">
-          {{ tabBuilding }}
-        </button>
-      </li>
-      <li class="nav-item">
-        <button type="button" class="nav-link tab-link" [class.active]="tabIndex === 1" (click)="setTab(1)">
-          {{ tabIncome }}
-        </button>
-      </li>
-    </ul>
-  </nav>
+    <div page-header-position class="page-header"></div>
 
-  <div class="app-workspace">
-    <main class="app-main">
+    <div class="container-fluid cm-page-fluid">
       @if (statusMessage) {
         <div class="alert alert-info banner-loading inline-alert d-flex align-items-center gap-2" role="status" aria-live="polite">
           <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
@@ -109,7 +141,7 @@
             </button>
           </div>
 
-          <section class="card section-card dashboard-table-card">
+          <section class="card shadow-sm section-card dashboard-table-card">
             <div class="section-band card-header">
               <div class="section-band-left">
                 <div class="section-title-row">
@@ -266,7 +298,7 @@
             </button>
           </div>
 
-          <section class="card section-card">
+          <section class="card shadow-sm section-card">
             <div class="section-band card-header">
               <div class="section-band-left">
                 <div class="section-title-row">
@@ -343,8 +375,8 @@
           </section>
         </div>
       }
-    </main>
-  </div>
+    </div>
+  </main>
 
   <footer class="status-bar status-widget">
     <div class="status-left">
