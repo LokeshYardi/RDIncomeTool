@@ -10,67 +10,17 @@
         </a>
       </div>
 
-      <ul class="nav navbar-nav menus">
-        <li class="nav-item">
-          <button
-            type="button"
-            tabindex="0"
-            class="nav-link"
-            role="button"
-            [class.active]="tabIndex === 0"
-            [attr.aria-label]="tabBuilding"
-            (click)="setTab(0)"
-          >
-            <span>{{ tabBuilding }}</span>
-          </button>
-        </li>
-        <li class="nav-item">
-          <button
-            type="button"
-            tabindex="0"
-            class="nav-link"
-            role="button"
-            [class.active]="tabIndex === 1"
-            [attr.aria-label]="tabIncome"
-            (click)="setTab(1)"
-          >
-            <span>{{ tabIncome }}</span>
-          </button>
-        </li>
-      </ul>
-
-      <ul class="navbar-nav button-icons">
+      <ul class="navbar-nav button-icons ms-auto">
         <li class="nav-item">
           <button type="button" class="cm-header-help-btn" aria-label="Help" title="Help" (click)="openHelp()">
             <i class="fa-solid fa-circle-question cm-header-help-icon" aria-hidden="true"></i>
           </button>
-        </li>
-        <li class="nav-item">
-          <span class="cm-header-user" title="User">AB</span>
         </li>
       </ul>
     </nav>
   </header>
 
   <main id="maincontent" class="page-body app-main" tabindex="-1">
-    <div class="cm-breadcrumb-bar">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb text-sm align-items-center">
-          <li class="breadcrumb-item">
-            <button type="button" class="cm-crumb-btn" (click)="setTab(0)">Home</button>
-          </li>
-          <li class="breadcrumb-item">
-            <button type="button" class="cm-crumb-btn" (click)="setTab(0)">RD Income Limit</button>
-          </li>
-          <li class="breadcrumb-item active" aria-current="page">
-            {{ tabIndex === 0 ? tabBuilding : tabIncome }}
-          </li>
-        </ol>
-      </nav>
-    </div>
-
-    <div page-header-position class="page-header"></div>
-
     <div class="container-fluid cm-page-fluid">
       @if (statusMessage) {
         <div class="alert alert-info banner-loading inline-alert d-flex align-items-center gap-2" role="status" aria-live="polite">
@@ -89,58 +39,48 @@
         <div class="alert alert-danger banner-error inline-alert"><p class="alert-line">{{ errorMessage }}</p></div>
       }
 
-      @if (tabIndex === 0) {
-        <div class="page-work">
-          @if (successBanner) {
-            <div class="alert alert-success success-banner d-flex align-items-center gap-2" role="status">
-              <i class="fa-solid fa-fw fa-circle-check" aria-hidden="true"></i>
-              {{ successBanner }}
-            </div>
-          }
-
-          <div class="kpi-grid kpi-grid-three">
-            <div class="card cm-tile card-info-border blue kpi-card kpi-total">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ buildingStats.total }}</span>
-                <span class="kpi-label">Total Buildings</span>
-                <span class="kpi-sub">Buildings loaded</span>
-              </div>
-            </div>
-            <div class="card cm-tile card-info-border green kpi-card kpi-mapped">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ buildingStats.mapped }}</span>
-                <span class="kpi-label">Mapped</span>
-                <span class="kpi-sub">Successfully mapped</span>
-              </div>
-            </div>
-            <div class="card cm-tile card-info-border blue kpi-card kpi-export">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-file-export"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ buildingStats.readyExport }}</span>
-                <span class="kpi-label">Ready to Export</span>
-                <span class="kpi-sub">Ready for SQL package</span>
-              </div>
-            </div>
+      <div class="page-work page-work-wizard">
+        @if (successBanner) {
+          <div class="alert alert-success success-banner d-flex align-items-center gap-2" role="status">
+            <i class="fa-solid fa-fw fa-circle-check" aria-hidden="true"></i>
+            {{ successBanner }}
           </div>
+        }
 
-          <div class="page-toolbar dashboard-toolbar action-buttons">
-            <label class="btn btn-primary btn-action btn-action-primary btn-file">
-              <i class="fa-solid fa-fw fa-list" aria-hidden="true"></i>
-              List Building Details
-              <input type="file" multiple accept=".xlsx,.xls,.zip" (change)="onFileSelected($event)" [disabled]="busy" />
-            </label>
-            <button type="button" class="btn btn-light btn-action btn-action-secondary" (click)="fetchCounty()" [disabled]="busy">
-              <i class="fa-solid fa-fw fa-location-dot" aria-hidden="true"></i>
-              Fetch County / HUD
-            </button>
-            <button type="button" class="btn btn-outline-primary btn-action btn-action-filter" (click)="mapVoyager()" [disabled]="busy">
-              <i class="fa-solid fa-fw fa-filter" aria-hidden="true"></i>
-              Map Voyager (Filter)
-            </button>
+        <nav class="wizard-progress" aria-label="Workflow steps">
+          <div class="wizard-progress-head">
+            <span class="wizard-progress-title">Package Process</span>
           </div>
+          <ol class="wizard-progress-list">
+            @for (step of wizardSteps; track step.id; let i = $index) {
+              <li
+                class="wizard-progress-li"
+                [class.is-done]="i < wizardStep"
+                [class.is-current]="i === wizardStep"
+                [class.is-reached]="i <= wizardStep"
+              >
+                <button
+                  type="button"
+                  class="wizard-progress-item"
+                  [disabled]="busy || (i > maxWizardStep && i !== wizardStep)"
+                  [attr.aria-current]="i === wizardStep ? 'step' : null"
+                  (click)="goWizardStep(i)"
+                >
+                  <span class="wizard-progress-num" aria-hidden="true">
+                    @if (i < wizardStep) {
+                      <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    } @else {
+                      {{ i + 1 }}
+                    }
+                  </span>
+                  <span class="wizard-progress-label">{{ step.label }}</span>
+                </button>
+              </li>
+            }
+          </ol>
+        </nav>
 
+        @if (wizardStep <= 1) {
           <section class="card shadow-sm section-card dashboard-table-card">
             <div class="section-band card-header">
               <div class="section-band-left">
@@ -148,57 +88,63 @@
                   <i class="fa-solid fa-fw fa-table-list section-icon" aria-hidden="true"></i>
                   <span class="section-title card-title mb-0">Building / County List</span>
                 </div>
-                <p class="section-subtitle">View and manage building and county information for mapping.</p>
               </div>
               @if (rows.length) {
                 <div class="table-filters table-filters-compact">
                   <label class="filter-field">
                     <span class="filter-label">State</span>
-                    <select class="form-select form-select-sm" [(ngModel)]="filterState" [disabled]="busy">
+                    <select class="form-select form-select-sm" [(ngModel)]="filterState" (ngModelChange)="onFilterChange()" [disabled]="busy">
                       <option value="">All</option>
                       @for (s of stateFilterOptions; track s) {
                         <option [value]="s">{{ s }}</option>
                       }
                     </select>
                   </label>
-                  <label class="filter-field">
-                    <span class="filter-label">RD Code</span>
-                    <select class="form-select form-select-sm" [(ngModel)]="filterHomeCode" [disabled]="busy">
-                      <option value="">All</option>
-                      <option value="__unique__">Unique</option>
-                      @for (c of homeCodeFilterOptions; track c) {
-                        <option [value]="c">{{ c }}</option>
-                      }
-                    </select>
-                  </label>                </div>
+                  @if (wizardStep !== 0) {
+                    <label class="filter-field">
+                      <span class="filter-label">RD Code</span>
+                      <select class="form-select form-select-sm" [(ngModel)]="filterHomeCode" (ngModelChange)="onFilterChange()" [disabled]="busy">
+                        <option value="">All</option>
+                        <option value="__unique__">Unique</option>
+                        @for (c of homeCodeFilterOptions; track c) {
+                          <option [value]="c">{{ c }}</option>
+                        }
+                      </select>
+                    </label>
+                  }
+                </div>
               }
               <div class="input-group input-group-sm search-pill">
                 <span class="input-group-text"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
-                <input type="search" class="form-control" placeholder="Search..." [(ngModel)]="searchText" [disabled]="busy" />
+                <input
+                  type="search"
+                  class="form-control"
+                  placeholder="Search..."
+                  [(ngModel)]="searchText"
+                  (ngModelChange)="onSearchInput()"
+                  [disabled]="busy"
+                />
               </div>
             </div>
 
-            <div class="section-body table-card-body" [class.has-table]="filteredRows.length > 0">
-              @if (filteredRows.length === 0) {
+            <div class="section-body table-card-body" [class.has-table]="viewRows.length > 0">
+              @if (viewRows.length === 0) {
                 <div class="editable-table-empty">
                   <i class="fa-solid fa-magnifying-glass empty-icon" aria-hidden="true"></i>
                   <p class="empty-title">No Records Found</p>
-                  <p class="empty-hint">
-                    @if (rows.length === 0) {
-                      Use <strong>List Building Details</strong> to import compliance workbooks, then fetch county and map
-                      Voyager filters.
-                    } @else {
-                      No rows match your filters. Click <strong>Clear</strong> to reset.
-                    }
-                  </p>
                 </div>
               } @else {
                 <div class="building-table-stack">
                   <div class="building-table-scroll">
                     <table class="table yardi-table editable-table report-table">
+                      <colgroup>
+                        @for (col of visibleGridColumns; track col) {
+                          <col [class]="'col-' + col" />
+                        }
+                      </colgroup>
                       <thead>
                         <tr class="header-band">
-                          @for (col of gridColumns; track col) {
+                          @for (col of visibleGridColumns; track col) {
                             <th (click)="onSort(col)" scope="col">
                               <span class="th-label">{{ columnLabels[col] }}</span>
                               <i
@@ -214,17 +160,21 @@
                         </tr>
                       </thead>
                       <tbody>
-                        @for (row of filteredRows; track row; let i = $index) {
-                          <tr [class.row-alt]="i % 2 === 1" [class.row-warn]="isDuplicateRow(row)">
-                            @for (col of gridColumns; track col) {
+                        @for (row of pagedRows; track row; let i = $index) {
+                          <tr
+                            [class.row-alt]="i % 2 === 1"
+                            [class.row-warn]="wizardStep !== 0 && isDuplicateRow(row)"
+                          >
+                            @for (col of visibleGridColumns; track col) {
                               <td>
                                 <input
                                   type="text"
                                   class="cell-input"
-                                  [class.cell-dup]="isDuplicateRow(row)"
+                                  [class.cell-dup]="wizardStep !== 0 && isDuplicateRow(row)"
                                   [value]="cellValue(row, col)"
                                   (input)="setCell(row, col, $any($event.target).value)"
                                   (blur)="onCellBlur()"
+                                  [attr.aria-label]="columnLabels[col]"
                                   [disabled]="busy"
                                 />
                               </td>
@@ -237,67 +187,98 @@
                 </div>
                 <div class="table-footer card-footer-no-flex">
                   <span class="table-range">
-                    Showing 1–{{ filteredRows.length }} of {{ rows.length }} buildings
+                    Showing {{ rangeStart }}–{{ rangeEnd }} of {{ viewRows.length }}
+                    @if (viewRows.length !== rows.length) {
+                      (filtered from {{ rows.length }})
+                    }
+                    buildings
                   </span>
-                  <span class="pager-info" aria-hidden="true">Page 1</span>
+                  <div class="table-pager-controls">
+                    <label class="page-size">
+                      <span>Rows</span>
+                      <select class="form-select form-select-sm" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()" [disabled]="busy">
+                        @for (s of pageSizes; track s) {
+                          <option [ngValue]="s">{{ s }}</option>
+                        }
+                      </select>
+                    </label>
+                    <button type="button" class="btn btn-light btn-sm pager-btn" (click)="goToPage(page - 1)" [disabled]="page <= 1" aria-label="Previous page">
+                      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <span class="pager-info">Page {{ page }} of {{ totalPages }}</span>
+                    <button type="button" class="btn btn-light btn-sm pager-btn" (click)="goToPage(page + 1)" [disabled]="page >= totalPages" aria-label="Next page">
+                      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
               }
             </div>
           </section>
-        </div>
-      }
+        }
 
-      @if (tabIndex === 1) {
-        <div class="page-work">
-          @if (successBanner) {
-            <div class="alert alert-success success-banner d-flex align-items-center gap-2" role="status">
-              <i class="fa-solid fa-fw fa-circle-check" aria-hidden="true"></i>
-              {{ successBanner }}
-            </div>
-          }
+        @if (wizardStep === 3) {
+          <section class="card shadow-sm section-card wizard-generate-card">
+            <div class="wizard-generate-panel">
+              <h2 class="wizard-generate-title">Generate Package</h2>
+              <hr class="wizard-generate-rule" aria-hidden="true" />
 
-          <div class="kpi-grid kpi-grid-compact">
-            <div class="card cm-tile card-info-border blue kpi-card kpi-total">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-table-cells"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ homeCodes.length }}</span>
-                <span class="kpi-label">RD Codes</span>
-                <span class="kpi-sub">After populate</span>
+              <div class="wizard-package-fields">
+                <label class="wizard-pkg-field">
+                  <span class="wizard-pkg-label">Case ID <span class="text-danger">*</span></span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Case ID"
+                    [class.is-invalid]="pkgTried && !pkgCaseId.trim()"
+                    [(ngModel)]="pkgCaseId"
+                    [disabled]="busy"
+                  />
+                </label>
+                <label class="wizard-pkg-field">
+                  <span class="wizard-pkg-label">Created By <span class="text-danger">*</span></span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [class.is-invalid]="pkgTried && !pkgCreatedBy.trim()"
+                    [(ngModel)]="pkgCreatedBy"
+                    [disabled]="busy"
+                  />
+                </label>
+                <label class="wizard-pkg-field">
+                  <span class="wizard-pkg-label">Client Name <span class="text-danger">*</span></span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Client Name"
+                    [class.is-invalid]="pkgTried && !pkgClientName.trim()"
+                    [(ngModel)]="pkgClientName"
+                    [disabled]="busy"
+                  />
+                </label>
+                <div class="wizard-pkg-field">
+                  <span class="wizard-pkg-label">Creation Date <span class="text-danger">*</span></span>
+                  <app-date-picker
+                    [(value)]="pkgCreationDate"
+                    [invalid]="pkgTried && !pkgCreationDate"
+                    [disabled]="busy"
+                  />
+                </div>
+              </div>
+
+              @if (pkgTried && (!pkgClientName.trim() || !pkgCaseId.trim() || !pkgCreatedBy.trim() || !pkgCreationDate)) {
+                <p class="text-danger small mb-0 mt-2">Fill in all required fields to generate the package.</p>
+              }
+
+              <div class="wizard-generate-buttons">
+                <button type="button" class="btn btn-primary btn-action btn-action-primary" (click)="generatePackage()" [disabled]="busy">
+                  Generate Package →
+                </button>
               </div>
             </div>
-            <div class="card cm-tile card-info-border green kpi-card kpi-mapped">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-table-list"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ rentRows.length }}</span>
-                <span class="kpi-label">Rent Rows</span>
-                <span class="kpi-sub">Current RD code view</span>
-              </div>
-            </div>
-            <div class="card cm-tile card-info-border blue kpi-card kpi-export">
-              <div class="kpi-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></div>
-              <div class="kpi-text">
-                <span class="kpi-value">{{ buildingStats.mapped }}</span>
-                <span class="kpi-label">Mapped Buildings</span>
-                <span class="kpi-sub">Eligible for package</span>
-              </div>
-            </div>
-          </div>
+          </section>
+        }
 
-          <div class="page-toolbar dashboard-toolbar action-buttons">
-            <button type="button" class="btn btn-primary btn-action btn-action-primary" (click)="populateRent()" [disabled]="busy">
-              <i class="fa-solid fa-fw fa-table-cells" aria-hidden="true"></i>
-              Populate Template
-            </button>
-            <button type="button" class="btn btn-light btn-action btn-action-secondary" (click)="generatePackage()" [disabled]="busy">
-              <i class="fa-solid fa-fw fa-file-export" aria-hidden="true"></i>
-              Generate Package
-            </button>
-            <button type="button" class="btn btn-outline-primary btn-action btn-action-filter" (click)="clearAll()" [disabled]="busy">
-              <i class="fa-solid fa-fw fa-xmark" aria-hidden="true"></i>
-              Clear List
-            </button>
-          </div>
-
+        @if (wizardStep === 2) {
           <section class="card shadow-sm section-card">
             <div class="section-band card-header">
               <div class="section-band-left">
@@ -321,6 +302,9 @@
                       <option [value]="c">{{ c }}</option>
                     }
                   </select>
+                  @if (previewLoading) {
+                    <span class="spinner-border spinner-border-sm text-primary" role="status" aria-label="Loading income limits preview"></span>
+                  }
                 </label>
               </div>
             </div>
@@ -365,7 +349,7 @@
                     <i class="fa-solid fa-table-list empty-icon" aria-hidden="true"></i>
                     <p class="empty-title">No income limits loaded</p>
                     <p class="empty-hint">
-                      Run <strong>Populate Template</strong> to load 2020–2026 limits, then pick a RD code to preview
+                      Run <strong>Populate Template</strong> to load 2020–2026 limits, then pick an RD code to preview
                       rows here.
                     </p>
                   </div>
@@ -373,8 +357,41 @@
               </div>
             </div>
           </section>
+        }
+
+        <div class="wizard-nav" role="navigation" aria-label="Step navigation">
+          <div class="wizard-nav-start">
+            @if (canWizardBack) {
+              <button type="button" class="btn btn-light btn-sm wizard-nav-btn" (click)="wizardBack()">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                Back
+              </button>
+            }
+            @if (wizardStep === 0) {
+              <label class="btn btn-primary btn-sm btn-action btn-action-primary btn-file wizard-nav-btn wizard-list-btn" [class.is-disabled]="busy">
+                <i class="fa-solid fa-fw fa-list" aria-hidden="true"></i>
+                List Building Details
+                <input type="file" multiple accept=".xlsx,.xlsm,.xls,.zip" (change)="onFileSelected($event)" [disabled]="busy" />
+              </label>
+              <button type="button" class="btn btn-outline-primary btn-sm wizard-nav-btn wizard-add-btn" (click)="addBuilding()" [disabled]="busy">
+                + Add building
+              </button>
+            }
+          </div>
+          <div class="wizard-nav-end">
+            @if (wizardStep < wizardSteps.length - 1) {
+              <button type="button" class="btn btn-primary btn-sm wizard-nav-btn wizard-next-btn" (click)="wizardNext()" [disabled]="!canWizardNext">
+                Next
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            } @else {
+              <button type="button" class="btn btn-primary btn-sm wizard-nav-btn wizard-next-btn" (click)="finishWizard()" [disabled]="busy">
+                Home
+              </button>
+            }
+          </div>
         </div>
-      }
+      </div>
     </div>
   </main>
 
@@ -387,7 +404,9 @@
         [class.tone-error]="footerStatusTone === 'error'"
         aria-hidden="true"
       ></span>
-      <span class="status-text">{{ footerStatus }}</span>
+      @if (showFooterStatusText) {
+        <span class="status-text">{{ footerStatus }}</span>
+      }
       @if (!backendOk) {
         <span class="status-offline"> · API offline</span>
       }
@@ -396,12 +415,11 @@
   </footer>
 </div>
 
-@if (packageDialogOpen) {
-  <app-package-details-dialog
-    [outputFile]="packageFileName"
-    (submitted)="onPackageDetails($event)"
-    (cancelled)="packageDialogOpen = false"
-  />
+@if (toastMessage) {
+  <div class="app-toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check app-toast-icon" aria-hidden="true"></i>
+    <span>{{ toastMessage }}</span>
+  </div>
 }
 
 @if (manualOpen) {

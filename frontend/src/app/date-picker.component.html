@@ -1,0 +1,47 @@
+<div class="dp">
+  <div class="dp-row">
+    <input
+      type="text"
+      class="form-control dp-input"
+      [class.is-invalid]="invalid"
+      placeholder="MM/DD/YYYY"
+      [value]="text"
+      (input)="onTextInput($any($event.target).value)"
+      (blur)="commitText()"
+      [disabled]="disabled"
+    />
+    <button type="button" class="dp-toggle" (click)="toggle()" [disabled]="disabled" aria-label="Open calendar">
+      <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  @if (open) {
+    <div class="dp-popup" role="dialog" aria-label="Choose date">
+      <div class="dp-head">
+        <button type="button" class="dp-nav" (click)="shiftMonth(-1)" aria-label="Previous month">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <span class="dp-month">{{ monthLabel }}</span>
+        <button type="button" class="dp-nav" (click)="shiftMonth(1)" aria-label="Next month">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dp-grid">
+        @for (w of weekdays; track w) {
+          <span class="dp-weekday">{{ w }}</span>
+        }
+        @for (d of days; track d.date.getTime()) {
+          <button
+            type="button"
+            class="dp-day"
+            [class.is-out]="!d.inMonth"
+            [class.is-selected]="isSelected(d.date)"
+            (click)="pick(d.date)"
+          >
+            {{ d.date.getDate() }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

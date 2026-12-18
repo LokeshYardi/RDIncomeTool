@@ -36,6 +36,7 @@ export const HELP_GROUPS: HelpGroup[] = [
 /** Articles listed on the Help home page, in order. */
 export const HOME_ARTICLE_IDS = [
   'how-to-use',
+  'package-process',
   'list-buildings',
   'fetch-county',
   'map-voyager',
@@ -52,19 +53,17 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         t: 'p',
         text:
-          'This tool imports compliance buildings, fills county and HUD fields, maps Voyager metro names from the RD ' +
-          'Filter Sheet, assigns RD income limit codes, loads 2020–2026 limits from the consolidated master and exports a ' +
-          'Voyager SQL package (.pkg). Complete each step in order. The status bar at the bottom shows progress.',
+          'This tool imports compliance buildings, fills county and HUD fields, maps Voyager RD filter values, assigns RD income ' +
+          'limit codes, loads 2020–2026 limits, and exports a Voyager SQL package (.pkg). Work through the four steps in the Package ' +
+          'Process bar at the top.',
       },
       {
         t: 'ol',
         items: [
-          'List Building Details — select your compliance Excel files or a folder (.zip). Building rows appear in the table.',
-          'Fetch County / HUD — auto-fetches county and HUD area data from the web for each building.',
-          'Map Voyager (Filter) — maps Voyager filter values to RD codes using the master sheet. Review the table before continuing.',
-          'Open the Income Limits & Package tab.',
-          'Populate Template — loads RD income limits from the master (2020–2026). Cross-check amounts against your PDF once before generating.',
-          'Generate Package — creates and downloads the Voyager SQL package (.pkg).',
+          'List Buildings — import compliance workbooks or add rows manually, then click Next when buildings are in the table.',
+          'Fetch County & Map Voyager — click Next to look up county/HUD data and map Voyager filters to RD codes (both run automatically on this step).',
+          'Populate Template — click Next to load 2020–2026 income limits; preview by RD Code, then click Next again.',
+          'Generate Package — enter Case ID, Created By, Client Name, and Creation Date, then click Generate Package → to download the .pkg file. Use Home when you are done to start a new package.',
         ],
       },
       {
@@ -74,17 +73,37 @@ export const HELP_ARTICLES: HelpArticle[] = [
     ],
   },
   {
+    id: 'package-process',
+    title: 'Package Process (step bar)',
+    group: 'start',
+    blocks: [
+      {
+        t: 'p',
+        text:
+          'The Package Process bar shows four steps: List Buildings, Fetch County & Map Voyager, Populate Template, and Generate Package. ' +
+          'Green checkmarks mark steps you have already passed. You can click a completed step to go back; data and messages for that step are restored.',
+      },
+      {
+        t: 'ul',
+        items: [
+          'Next — moves forward when the current step is complete (for example, at least one building listed on step 1).',
+          'Back — returns to the previous step without losing your work.',
+          'On step 2, Next also starts county/HUD lookup and Voyager mapping if they have not run yet.',
+          'On step 3, Next runs Populate Template if income limit data is not loaded yet.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'workflow',
     title: 'Workflow Overview',
     group: 'start',
     blocks: [
-      { t: 'p', text: 'Buildings → Fetch County / HUD → Map Voyager → Income Limits tab → Populate → Generate Package.' },
-      { t: 'p', text: 'Do one step at a time and check the table after each step before you continue.' },
+      { t: 'p', text: 'List Buildings → Fetch County & Map Voyager → Populate Template → Generate Package. Use the bottom bar: Back, Next, and Home.' },
+      { t: 'p', text: 'Check the building table after step 2 and the income limit preview after step 3 before you generate the package.' },
       {
         t: 'tip',
-        text:
-          'Multiple metro areas? Use the RD Code dropdown on the Income Limits & Package tab to preview limit rows for ' +
-          'one code at a time.',
+        text: 'Several metro areas? On Populate Template, use the RD Code dropdown above the table to preview one code at a time.',
       },
     ],
   },
@@ -251,12 +270,27 @@ export const HELP_ARTICLES: HelpArticle[] = [
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
     version: 'Current',
+    date: '18-Dec-2026',
+    items: [
+      'New four-step Package Process bar: List Buildings → Fetch County & Map Voyager → Populate Template → Generate Package (green checks for completed steps).',
+      'Bottom navigation: Back, Next (advances when the step is complete), and Home on the last step to start a new package.',
+      'Next automatically runs county/HUD fetch and Voyager mapping on step 2, and Populate Template on step 3, when you reach those steps for the first time.',
+      'List Buildings: List Building Details and + Add building on the bottom bar; toast notification when import succeeds; address-focused table on step 1.',
+      'Fetch County & Map Voyager: single wizard step; county lookup then Voyager RD filter mapping run in sequence.',
+      'Populate Template: full income limit table with RD Code preview on step 3.',
+      'Generate Package: enter Case ID, Created By, Client Name, and Creation Date on the page (MM/DD/YYYY calendar); Generate Package → downloads the .pkg file.',
+      'Cleaner shell: header tabs, KPI cards, and breadcrumbs removed; help-only header; session status text shown only during jobs.',
+      'Help center and Release Updates revised for the wizard workflow.',
+    ],
+  },
+  {
+    version: '09-Dec-2026 — Help & CM styling',
     date: '09-Dec-2026',
     items: [
-      'New Help center (this window) — replaces the Instructions tab.',
+      'Help center window with search and release notes.',
       'Compliance Manager look and feel, header and Yardi V logo.',
       'Readable income limit headings (for example “1 Person Limit”) with a fixed header row.',
-      'State and RD Code filters moved next to the search box.',
+      'State and RD Code filters next to the search box on the building table.',
     ],
   },
 ];
